@@ -10,10 +10,28 @@ import {
 import { PALETTES, type PaletteId } from "./palettes";
 
 export type Route =
-  | "home" | "lessons" | "plates" | "flashcards" | "exam" | "truefalse" | "matching" | "comparisons"
+  | "home" | "lessons" | "plates" | "flashcards" | "exam" | "history" | "truefalse" | "matching" | "comparisons"
   | "essay" | "keys" | "palette" | "source";
 
 export interface ExamConfig { section: "all" | "intro" | "nerve" | "ans" | "blood"; count: number; timed: boolean; immediate: boolean; }
+
+export interface ExamQuestionResult {
+  id: number;
+  cite: number;
+  q: string;
+  options: [string, string, string, string];
+  correctAnswer: 0 | 1 | 2 | 3;
+  selectedAnswer: number | null;
+}
+
+export interface ExamAttempt {
+  id: string;
+  completedAt: number;
+  section: ExamConfig["section"];
+  correct: number;
+  total: number;
+  questions: ExamQuestionResult[];
+}
 
 interface AppCtx {
   route: Route;
@@ -28,7 +46,8 @@ interface AppCtx {
   toggleEssayDone: (id: string) => void;
   bestScore: number | null;
   attempts: number;
-  recordExam: (correct: number, total: number) => void;
+  examHistory: ExamAttempt[];
+  recordExam: (attempt: Omit<ExamAttempt, "id" | "completedAt">) => void;
   toast: (msg: string) => void;
   toasts: { id: number; msg: string }[];
   examConfig: ExamConfig;
@@ -44,8 +63,8 @@ const ls = {
   set(k: string, v: string) { try { window.localStorage.setItem(k, v); } catch { /* noop */ } },
 };
 
-const readList = (k: string): string[] => {
-  try { const v = JSON.parse(ls.get(k, "[]")); return Array.isArray(v) ? v : []; } catch { return []; }
+const readList = <T,>(k: string): T[] => {
+  try { const v: unknown = JSON.parse(ls.get(k, "[]")); return Array.isArray(v) ? v as T[] : []; } catch { return []; }
 };
 
 let toastId = 1;
@@ -54,14 +73,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [route, setRoute] = useState<Route>("home");
   const [sectionFocus, setSectionFocus] = useState<string | null>(null);
   const [palette, setPaletteState] = useState<PaletteId>(() => (ls.get("phys-atlas-palette", "field") as PaletteId));
-  const [bookmarks, setBookmarks] = useState<string[]>(() => readList("phys-atlas-bookmarks"));
-  const [readSections, setReadSections] = useState<string[]>(() => readList("phys-atlas-read"));
-  const [essaysDone, setEssaysDone] = useState<string[]>(() => readList("phys-atlas-essays"));
+  const [bookmarks, setBookmarks] = useState<string[]>(() => readList<string>("phys-atlas-bookmarks"));
+  const [readSections, setReadSections] = useState<string[]>(() => readList<string>("phys-atlas-read"));
+  const [essaysDone, setEssaysDone] = useState<string[]>(() => readList<string>("phys-atlas-essays"));
   const [bestScore, setBestScore] = useState<number | null>(() => {
     const v = ls.get("phys-atlas-best", "");
     return v === "" ? null : Number(v);
   });
   const [attempts, setAttempts] = useState<number>(() => Number(ls.get("phys-atlas-attempts", "0")));
+  const [examHistory, setExamHistory] = useState<ExamAttempt[]>(() => readList<ExamAttempt>("phys-atlas-history"));
   const [toasts, setToasts] = useState<{ id: number; msg: string }[]>([]);
   const [examConfig, setExamConfig] = useState<ExamConfig>({ section: "all", count: 20, timed: true, immediate: false });
 
@@ -96,12 +116,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const recordExam = useCallback((correct: number, total: number) => {
-    const pct = total === 0 ? 0 : Math.round((correct / total) * 100);
+  const recordExam = useCallback((attempt: Omit<ExamAttempt, "id" | "completedAt">) => {
+    const pct = attempt.total === 0 ? 0 : Math.round((attempt.correct / attempt.total) * 100);
     setAttempts((a) => { ls.set("phys-atlas-attempts", String(a + 1)); return a + 1; });
     setBestScore((prev) => {
       const next = prev === null ? pct : Math.max(prev, pct);
       ls.set("phys-atlas-best", String(next));
+      return next;
+    });
+    const savedAttempt: ExamAttempt = {
+      ...attempt,
+      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      completedAt: Date.now(),
+    };
+    setExamHistory((previous) => {
+      const next = [savedAttempt, ...previous];
+      ls.set("phys-atlas-history", JSON.stringify(next));
       return next;
     });
   }, []);
@@ -123,9 +153,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AppCtx>(() => ({
     route, navigate, palette, setPalette, bookmarks, toggleBookmark,
     readSections, toggleRead, essaysDone, toggleEssayDone,
-    bestScore, attempts, recordExam, toast, toasts, examConfig, setExamConfig,
+    bestScore, attempts, examHistory, recordExam, toast, toasts, examConfig, setExamConfig,
     sectionFocus, clearSectionFocus,
-  }), [route, navigate, palette, setPalette, bookmarks, toggleBookmark, readSections, toggleRead, essaysDone, toggleEssayDone, bestScore, attempts, recordExam, toast, toasts, examConfig, sectionFocus, clearSectionFocus]);
+  }), [route, navigate, palette, setPalette, bookmarks, toggleBookmark, readSections, toggleRead, essaysDone, toggleEssayDone, bestScore, attempts, examHistory, recordExam, toast, toasts, examConfig, sectionFocus, clearSectionFocus]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

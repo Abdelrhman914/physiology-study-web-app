@@ -75,7 +75,19 @@ export default function Exam() {
     if (timerRef.current) window.clearInterval(timerRef.current);
     const qs = sittingQuestions;
     const correct = qs.filter((q) => answers[q.id] === q.answer).length;
-    recordExam(correct, qs.length);
+    recordExam({
+      section: examConfig.section,
+      correct,
+      total: qs.length,
+      questions: qs.map((q) => ({
+        id: q.id,
+        cite: q.cite,
+        q: q.q,
+        options: q.options,
+        correctAnswer: q.answer,
+        selectedAnswer: answers[q.id] ?? null,
+      })),
+    });
     setPhase("results");
   };
 
@@ -261,6 +273,7 @@ export default function Exam() {
             </div>
             <div className="flex flex-wrap gap-2 mt-5 w-full">
               <button className="btn btn-primary flex-1" onClick={() => setPhase("setup")}><RotateCcw size={15} strokeWidth={1.65} /> Sit again</button>
+              <button className="btn btn-outline flex-1" onClick={() => navigate("history")}><ListChecks size={15} strokeWidth={1.65} /> History</button>
               <button className="btn btn-outline flex-1" onClick={() => navigate("home")}><Home size={15} strokeWidth={1.65} /> Dashboard</button>
             </div>
           </div>

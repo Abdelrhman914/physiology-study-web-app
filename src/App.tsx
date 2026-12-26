@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard, BookOpen, Images, Layers3, ClipboardCheck, Puzzle, KeySquare,
-  SwatchBook, ScrollText, LifeBuoy, Menu, X, ChevronRight, Check, CircleDot, FileText, ListChecks, GitCompareArrows,
+  SwatchBook, ScrollText, LifeBuoy, Menu, X, ChevronRight, Check, CircleDot, FileText, ListChecks, GitCompareArrows, History,
 } from "lucide-react";
 import { AppProvider, useApp, PALETTE_NAME, type Route } from "./lib/store";
 import Home from "./pages/Home";
@@ -10,6 +10,7 @@ import Essay from "./pages/Essay";
 import Plates from "./pages/Plates";
 import Flashcards from "./pages/Flashcards";
 import Exam from "./pages/Exam";
+import ExamHistory from "./pages/ExamHistory";
 import TrueFalse from "./pages/TrueFalse";
 import Matching from "./pages/Matching";
 import Comparisons from "./pages/Comparisons";
@@ -32,6 +33,7 @@ const NAV: { group: string; items: { id: Route; label: string; icon: typeof Layo
   ]},
   { group: "Practice", items: [
     { id: "exam", label: "Mock Sitting", icon: ClipboardCheck, badge: "145" },
+    { id: "history", label: "Exam History", icon: History },
     { id: "truefalse", label: "True / False", icon: ListChecks, badge: "54" },
     { id: "matching", label: "Matching Desk", icon: Puzzle },
     { id: "keys", label: "Printed Keys", icon: KeySquare },
@@ -49,6 +51,7 @@ const CRUMBS: Record<Route, [string, string]> = {
   flashcards: ["Study", "Flashdeck"],
   essay: ["Study", "Essay questions"],
   exam: ["Practice", "Mock sitting"],
+  history: ["Practice", "Exam history"],
   truefalse: ["Practice", "True / False"],
   matching: ["Practice", "Matching desk"],
   comparisons: ["Study", "Compare & contrast"],
@@ -251,6 +254,7 @@ function Shell() {
           {route === "plates" && <Plates />}
           {route === "flashcards" && <Flashcards />}
           {route === "exam" && <Exam />}
+          {route === "history" && <ExamHistory />}
           {route === "truefalse" && <TrueFalse />}
           {route === "matching" && <Matching />}
           {route === "comparisons" && <Comparisons />}
