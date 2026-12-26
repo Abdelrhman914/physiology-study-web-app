@@ -329,6 +329,26 @@ select.input {
 }
 @media (max-width: 760px) {
   .sidebar { display: none; }
+  .mobile-sidebar.sidebar.open {
+    display: flex;
+    width: min(280px, calc(100vw - 48px)) !important;
+    align-items: stretch;
+    overflow-y: auto;
+  }
+  .mobile-sidebar.sidebar.open .sb-text,
+  .mobile-sidebar.sidebar.open .nav-group-label,
+  .mobile-sidebar.sidebar.open .sb-logo-text,
+  .mobile-sidebar.sidebar.open .sb-lineart,
+  .mobile-sidebar.sidebar.open .sb-help-text {
+    display: block;
+  }
+  .mobile-sidebar.sidebar.open .nav-item {
+    width: 100%;
+    height: 37px;
+    padding: 0 10px;
+    justify-content: flex-start;
+    gap: 11px;
+  }
 }
 @media (min-width: 761px) {
   .mobile-sidebar, .overlay-menu { display: none !important; }
