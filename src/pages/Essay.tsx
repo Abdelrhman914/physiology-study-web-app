@@ -25,9 +25,13 @@ const CHAPTER_ESSAY_LESSON: Record<ChapterId, string> = {
 export default function Essay() {
   const { essaysDone, toggleEssayDone, navigate, toast } = useApp();
   const [chapter, setChapter] = useState<"all" | ChapterId>("all");
+  const [bank, setBank] = useState<"all" | "doctor">("all");
   const [open, setOpen] = useState<string[]>([]);
 
-  const list = useMemo(() => ESSAYS.filter((e) => chapter === "all" || e.chapter === chapter), [chapter]);
+  const list = useMemo(() => ESSAYS.filter((e) =>
+    (chapter === "all" || e.chapter === chapter) &&
+    (bank === "all" || e.label === "Doctor's essay questions")
+  ), [chapter, bank]);
   const doneInList = list.filter((e) => essaysDone.includes(e.id)).length;
   const totalMinutes = list.reduce((a, e) => a + e.minutes, 0);
 
@@ -72,6 +76,9 @@ export default function Essay() {
         {CHAPTERS.map((c) => (
           <button key={c.id} className={`chip ${chapter === c.id ? "on" : ""}`} onClick={() => setChapter(c.id)}>{c.name}</button>
         ))}
+        <button className={`chip ${bank === "doctor" ? "on" : ""}`} onClick={() => setBank(bank === "doctor" ? "all" : "doctor")}>
+          Doctor&apos;s essay questions
+        </button>
         <button className="chip ml-auto" onClick={() => setOpen(open.length ? [] : list.map((e) => e.id))}>
           {open.length ? <ChevronUp size={13} strokeWidth={1.65} /> : <ChevronDown size={13} strokeWidth={1.65} />}
           {open.length ? "Hide all model answers" : "Reveal all model answers"}
@@ -82,7 +89,7 @@ export default function Essay() {
         {list.map((e) => {
           const isOpen = open.includes(e.id);
           const done = essaysDone.includes(e.id);
-          const lesson = lessonById(ESSAY_LESSON[e.id] ?? CHAPTER_ESSAY_LESSON[e.chapter]);
+          const lesson = lessonById(e.sourceLessonId ?? ESSAY_LESSON[e.id] ?? CHAPTER_ESSAY_LESSON[e.chapter]);
           return (
             <article key={e.id} className="card overflow-hidden" style={done ? { borderColor: "var(--label)" } : {}}>
               <div className="p-5 sm:p-6">
@@ -90,6 +97,7 @@ export default function Essay() {
                   <span className="mono text-[10px] uppercase tracking-[0.2em] label-text">ESSAY {String(ESSAYS.findIndex((x) => x.id === e.id) + 1).padStart(2, "0")} / {ESSAYS.length}</span>
                   <span className="mono text-[9px] uppercase tracking-[0.16em] secondary">· {chapterName(e.chapter)}</span>
                   <span className="mono text-[9px] uppercase tracking-[0.16em] secondary flex items-center gap-1"><Clock3 size={11} strokeWidth={1.65} /> {e.minutes} min</span>
+                  {e.label && <span className="mono text-[9px] uppercase tracking-[0.16em] px-2 py-1 rounded-[4px]" style={{ background: "var(--label-soft, var(--soft-2))", color: "var(--label)" }}>{e.label}</span>}
                   {done && <span className="mono text-[9px] uppercase tracking-[0.16em] inline-flex items-center gap-1" style={{ color: "var(--ok-text)" }}><Check size={11} strokeWidth={2} /> Answered</span>}
                 </div>
                 <h2 className="font-serif-app heading mt-2.5" style={{ fontSize: "clamp(19px, 1.8vw, 25px)", letterSpacing: "-0.6px", lineHeight: 1.35 }}>
@@ -110,6 +118,11 @@ export default function Essay() {
                     </button>
                   )}
                 </div>
+                {e.sourceLocation && (
+                  <p className="mono text-[9px] uppercase tracking-[0.12em] secondary mt-3">
+                    Source in the site: {e.sourceLocation}
+                  </p>
+                )}
               </div>
 
               {isOpen && (

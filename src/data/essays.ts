@@ -8,6 +8,9 @@ export interface Essay {
   q: string;
   minutes: number;
   points: string[];
+  label?: "Doctor's essay questions";
+  sourceLessonId?: string;
+  sourceLocation?: string;
 }
 
 // Model answers are composed from the lesson text (the booklet has no printed essay key).
@@ -204,11 +207,73 @@ const REPEATED_ARCHIVE_ESSAY_IDS = new Set([
   "e-b-26",
 ]);
 
+// Questions supplied by the doctor for Fall 2026-2027.
+const DOCTOR_ESSAY_QUESTIONS: Essay[] = [
+  { id:"d-q01", chapter:"nerve", minutes:5, label:"Doctor's essay questions", sourceLessonId:"nerve-excite", sourceLocation:"Nerve & Muscle - Nerve > Excitability and the adequate stimulus",
+    q:"Define excitability of nerve and muscle.", points:["Excitability is the ability of living nerve and muscle cells to respond to a change in their environment (a stimulus).","Nerve and muscle are the most excitable tissues.","Responses include membrane depolarization and, for threshold stimulation, an action potential or muscle contraction."] },
+  { id:"d-q02", chapter:"nerve", minutes:5, label:"Doctor's essay questions", sourceLessonId:"nerve-rmp", sourceLocation:"Nerve & Muscle - Nerve > The resting membrane potential",
+    q:"Define resting membrane potential.", points:["It is the difference in electrical potential (mV) between the inner and outer surfaces of the membrane at rest.","It is about -90 mV in large nerve and skeletal muscle fibres, -70 mV in medium neurons, and -20 to -40 mV in less excitable cells.","The negative sign means the inside is negative relative to the outside."] },
+  { id:"d-q03", chapter:"nerve", minutes:4, label:"Doctor's essay questions", sourceLessonId:"nerve-ap", sourceLocation:"Nerve & Muscle - Nerve > The action potential: definition, phases and timing",
+    q:"Define latent period of action potential.", points:["It is the initial isoelectric interval before the action potential begins.","It represents the time needed for the action potential to travel from the stimulating electrode to the recording electrode.","Its duration depends on electrode distance and conduction speed; conduction speed = distance divided by time."] },
+  { id:"d-q04", chapter:"nerve", minutes:4, label:"Doctor's essay questions", sourceLessonId:"nerve-refractory", sourceLocation:"Nerve & Muscle - Nerve > Recording, the all-or-none law and the refractory periods",
+    q:"Define absolute refractory period.", points:["It is the period during which no second action potential can be elicited, however strong the stimulus.","Excitability is zero.","It extends from the firing level to the first half of repolarization and is caused by inactivation of Na+ channels."] },
+  { id:"d-q05", chapter:"nerve", minutes:4, label:"Doctor's essay questions", sourceLessonId:"nerve-refractory", sourceLocation:"Nerve & Muscle - Nerve > Recording, the all-or-none law and the refractory periods",
+    q:"Define relative refractory period.", points:["It is the period when excitability is below normal.","A stronger-than-usual stimulus is required to produce another action potential.","It extends from the end of the absolute refractory period to the end of the action potential."] },
+  { id:"d-q06", chapter:"ans", minutes:5, label:"Doctor's essay questions", sourceLessonId:"ans-ganglia", sourceLocation:"Autonomic Nervous System > Autonomic ganglia and the adrenal medulla",
+    q:"Define autonomic ganglia.", points:["An autonomic ganglion is a collection of neuron cell bodies outside the central nervous system.","It acts as a distribution centre: one preganglionic fibre synapses with about 8-9 postganglionic neurons.","The main types are paravertebral sympathetic, collateral sympathetic and terminal parasympathetic ganglia."] },
+  { id:"d-q07", chapter:"blood", minutes:5, label:"Doctor's essay questions", sourceLessonId:"blood-erythropoiesis", sourceLocation:"Blood > Erythropoiesis and the factors that regulate it",
+    q:"Define erythropoiesis.", points:["Erythropoiesis is the process of formation of new red blood cells.","Before birth it occurs mainly in the liver and spleen.","After birth it occurs in red bone marrow; after age 20 mainly in flat membranous bones."] },
+  { id:"d-q08", chapter:"blood", minutes:4, label:"Doctor's essay questions", sourceLessonId:"blood-anemia", sourceLocation:"Blood > Anaemia: classification and causes",
+    q:"Define anemia.", points:["Anaemia is a decrease in the oxygen-carrying capacity of the blood.","It may result from a decreased RBC count or decreased haemoglobin content.","It is classified as normocytic normochromic, microcytic hypochromic or macrocytic hyperchromic."] },
+  { id:"d-q09", chapter:"blood", minutes:5, label:"Doctor's essay questions", sourceLessonId:"blood-hemostasis", sourceLocation:"Blood > Haemostasis and the clotting cascade",
+    q:"Define hemostasis.", points:["Haemostasis is the stoppage of bleeding after injury to a blood vessel.","It includes local vasoconstriction, formation of a temporary platelet plug and formation of a stabilizing fibrin clot.","The fundamental clotting reaction is conversion of soluble fibrinogen to insoluble fibrin."] },
+
+  { id:"d-q10", chapter:"nerve", minutes:4, label:"Doctor's essay questions", sourceLessonId:"nerve-refractory", sourceLocation:"Nerve & Muscle - Nerve > Recording, the all-or-none law and the refractory periods",
+    q:"Enumerate causes of relative refractory period.", points:["Some voltage-gated Na+ channels remain inactivated.","The other Na+ channels have recovered but have not fully regained normal excitability.","Open K+ channels maintain outward current and leave the membrane far from threshold.","The second half of repolarization and hyperpolarization therefore require a stronger stimulus."] },
+  { id:"d-q11", chapter:"nerve", minutes:4, label:"Doctor's essay questions", sourceLessonId:"nerve-conduction", sourceLocation:"Nerve & Muscle - Nerve > Nerve conduction: continuous, saltatory and the local response",
+    q:"Enumerate the importance of saltatory conduction.", points:["It increases conduction velocity up to 50-fold.","Depolarization occurs only at the nodes of Ranvier.","It conserves energy because fewer membrane areas require ionic gradient restoration.","It is faster in large axons with greater internodal distance."] },
+  { id:"d-q12", chapter:"nerve", minutes:5, label:"Doctor's essay questions", sourceLessonId:"nerve-conduction", sourceLocation:"Nerve & Muscle - Nerve > Nerve conduction: continuous, saltatory and the local response",
+    q:"Enumerate four characters of local response that differ from action potential.", points:["The local response is graded; the action potential obeys the all-or-none law.","It can be summated with another subthreshold stimulus.","It is non-propagated.","Its excitability is increased while its magnitude varies with stimulus strength."] },
+  { id:"d-q13", chapter:"muscle", minutes:5, label:"Doctor's essay questions", sourceLessonId:"muscle-contraction", sourceLocation:"Muscle > Isometric, isotonic and the graded contraction",
+    q:"Enumerate characters of slow (red) muscle fiber.", points:["Contracts and relaxes slowly.","Rich in myoglobin and therefore red in colour.","Resistant to fatigue and suited to prolonged weight-bearing contractions.","Contains many mitochondria and is represented by muscles such as the soleus.","Its example in the source lesson is slow prolonged activity rather than fine rapid movement."] },
+  { id:"d-q14", chapter:"muscle", minutes:5, label:"Doctor's essay questions", sourceLessonId:"muscle-contraction", sourceLocation:"Muscle > Isometric, isotonic and the graded contraction",
+    q:"Enumerate causes of fatigue of skeletal muscle.", points:["Consumption of acetylcholine at the neuromuscular junction.","Depletion of ATP, creatine phosphate and glycogen stores.","Reduced blood supply to the active muscle.","Accumulation of metabolites such as lactic acid.","The resulting fatigue decreases contraction strength, prolongs its duration and impairs relaxation."] },
+  { id:"d-q15", chapter:"ans", minutes:4, label:"Doctor's essay questions", sourceLessonId:"ans-ganglia", sourceLocation:"Autonomic Nervous System > Autonomic ganglia and the adrenal medulla",
+    q:"Enumerate types of autonomic ganglia.", points:["Paravertebral sympathetic chain ganglia.","Collateral (prevertebral) sympathetic ganglia, named after abdominal aortic vessels.","Terminal parasympathetic ganglia, located on or near the visceral organ.","The adrenal medulla is a modified sympathetic ganglion."] },
+  { id:"d-q16", chapter:"ans", minutes:5, label:"Doctor's essay questions", sourceLessonId:"ans-symp-head", sourceLocation:"Autonomic Nervous System > Sympathetic: head, neck, heart and lungs",
+    q:"Enumerate effect of sympathetic nervous system on eye.", points:["Contracts the dilator pupillae, producing mydriasis.","Relaxes the ciliary muscle, setting the lens for far vision.","Contracts the smooth muscle of the upper eyelid, widening the palpebral fissure.","It may cause vasoconstriction of eye and skin vessels."] },
+  { id:"d-q17", chapter:"ans", minutes:5, label:"Doctor's essay questions", sourceLessonId:"ans-symp-head", sourceLocation:"Autonomic Nervous System > Sympathetic: head, neck, heart and lungs",
+    q:"Enumerate effect of sympathetic nervous system on thoracic viscera.", points:["Heart: increases rate, force, excitability and conduction.","Sympathetic activity dilates coronary vessels as a result of increased cardiac metabolism.","Lungs: relaxes bronchial muscle and dilates the bronchial tree.","It produces slight pulmonary vasoconstriction."] },
+  { id:"d-q18", chapter:"ans", minutes:7, label:"Doctor's essay questions", sourceLessonId:"ans-parasymp", sourceLocation:"Autonomic Nervous System > The parasympathetic nervous system",
+    q:"Enumerate functions of vagus nerve (parasympathetic on thoracic and abdominal viscera).", points:["Heart: inhibits atrial properties and decreases coronary blood flow and oxygen consumption; it does not supply the ventricles.","Lungs: bronchoconstriction, pulmonary vasodilatation and stimulation of bronchial glands.","GIT: motor to the oesophagus, stomach, small intestine and proximal large intestine; inhibitory to sphincters; secretory to glands, liver and pancreas.","Gall bladder: motor to the wall and inhibitory to the sphincter of Oddi."] },
+  { id:"d-q19", chapter:"ans", minutes:5, label:"Doctor's essay questions", sourceLessonId:"ans-transmission", sourceLocation:"Autonomic Nervous System > Chemical transmission: where ACh and noradrenaline act",
+    q:"Enumerate sites of cholinergic fibers.", points:["All preganglionic sympathetic and parasympathetic fibres.","The suprarenal medulla, stimulated by preganglionic cholinergic fibres.","All postganglionic parasympathetic fibres.","Postganglionic sympathetic secretory fibres to sweat glands.","Postganglionic sympathetic vasodilator fibres to skeletal-muscle blood vessels."] },
+  { id:"d-q20", chapter:"blood", minutes:4, label:"Doctor's essay questions", sourceLessonId:"blood-proteins", sourceLocation:"Blood > Plasma proteins: types, origin and functions",
+    q:"Enumerate causes of decrease albumin/globulin ratio.", points:["Liver disease, such as cirrhosis or hepatitis, due to decreased albumin synthesis.","Nephrosis and other kidney diseases, because albumin is lost in urine.","Infections, because gamma-globulin (antibody) production is increased."] },
+  { id:"d-q21", chapter:"blood", minutes:6, label:"Doctor's essay questions", sourceLessonId:"blood-proteins", sourceLocation:"Blood > Plasma proteins: types, origin and functions",
+    q:"Enumerate five functions of plasma proteins.", points:["Oncotic/osmotic pressure, mainly by albumin.","Transport of hormones, vitamins, lipids and minerals.","Defence through gamma-globulin antibodies.","Blood clotting through fibrinogen and prothrombin.","Viscosity, capillary permeability, buffering of pH and provision of tissue amino acids."] },
+  { id:"d-q22", chapter:"blood", minutes:5, label:"Doctor's essay questions", sourceLessonId:"blood-rbc", sourceLocation:"Blood > Red blood corpuscles and haemoglobin",
+    q:"Enumerate sites of erythropoiesis.", points:["Fetus: mainly liver and spleen.","After birth: red bone marrow of long bones.","After age 20: bone marrow of flat membranous bones—ribs, vertebrae, pelvis, sternum and skull."] },
+  { id:"d-q23", chapter:"blood", minutes:5, label:"Doctor's essay questions", sourceLessonId:"blood-b12-iron", sourceLocation:"Blood > Vitamin B12, folic acid and iron",
+    q:"Enumerate causes of vitamin B12 deficiency.", points:["Pernicious anaemia with destruction of gastric parietal cells and loss of intrinsic factor.","Liver disease causing defective vitamin storage.","Disease of the terminal ileum causing defective absorption.","Very rarely, dietary deficiency, especially in a strict vegetarian diet."] },
+  { id:"d-q24", chapter:"blood", minutes:6, label:"Doctor's essay questions", sourceLessonId:"blood-b12-iron", sourceLocation:"Blood > Vitamin B12, folic acid and iron",
+    q:"Enumerate causes of iron deficiency anemia.", points:["Decreased dietary intake or increased demand, such as pregnancy.","Partial gastrectomy or insufficient gastric HCl.","Diseases of the upper small intestine, vitamin C deficiency or excess phytates, oxalates and phosphates.","Chronic blood loss from menorrhagia, bleeding peptic ulcer or piles."] },
+  { id:"d-q25", chapter:"blood", minutes:5, label:"Doctor's essay questions", sourceLessonId:"blood-erythropoiesis", sourceLocation:"Blood > Erythropoiesis and the factors that regulate it",
+    q:"Enumerate importance of liver in erythropoiesis.", points:["The liver forms the globin part of haemoglobin.","It stores vitamin B12 and iron.","It produces about 15% of erythropoietin.","The liver is the main erythropoietic site in the fetus.","Therefore liver disease is associated with anaemia."] },
+  { id:"d-q26", chapter:"blood", minutes:5, label:"Doctor's essay questions", sourceLessonId:"blood-anemia", sourceLocation:"Blood > Anaemia: classification and causes",
+    q:"Enumerate causes of normocytic normochromic anemia.", points:["Acute blood loss, producing haemorrhagic anaemia.","Bone marrow depression (aplastic anaemia) due to radiation, malignancy or antibiotics.","Excessive RBC destruction (haemolytic anaemia).","Possible haemolytic causes include infections, chemical poisons, incompatible transfusion and snake venom."] },
+  { id:"d-q27", chapter:"blood", minutes:5, label:"Doctor's essay questions", sourceLessonId:"blood-clotting-disorders", sourceLocation:"Blood > Abnormalities of blood clotting",
+    q:"Enumerate causes of vitamin K deficiency.", points:["Newborns before establishment of intestinal bacterial flora.","Biliary obstruction, which reduces bile and therefore intestinal vitamin K absorption.","Excessive antibiotic use that destroys vitamin K-producing intestinal flora.","Vitamin K deficiency reduces formation of factors II, VII, IX and X in the liver."] },
+  { id:"d-q28", chapter:"blood", minutes:5, label:"Doctor's essay questions", sourceLessonId:"blood-clotting-disorders", sourceLocation:"Blood > Abnormalities of blood clotting",
+    q:"Enumerate types of hemophilia.", points:["Haemophilia A: factor VIII deficiency or absence, about 85% of cases.","Haemophilia B: factor IX deficiency, about 10% of cases.","Haemophilia C: factor XI deficiency, about 5% of cases.","All produce prolonged clotting time and bleeding after mild trauma."] },
+];
+
 export const ESSAYS: Essay[] = [
   ...ORIGINAL_ESSAYS,
   ...[...ARCHIVED_ESSAYS_A, ...ARCHIVED_ESSAYS_B]
     .filter((essay) => !REPEATED_ARCHIVE_ESSAY_IDS.has(essay.id))
     .map((essay) => ({ ...essay, minutes: 6 })),
+  ...DOCTOR_ESSAY_QUESTIONS,
 ];
 
 export const ESSAY_CHAPTERS: ChapterId[] = ["intro", "nerve", "muscle", "ans", "blood"];
