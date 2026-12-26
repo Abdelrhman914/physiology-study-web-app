@@ -1,0 +1,371 @@
+[
+ {
+  "id": "pl-01",
+  "n": 1,
+  "file": "cell-cross",
+  "page": 3,
+  "chapter": "intro",
+  "title": "Cross-section of an animal cell",
+  "caption": "Plate 01 · Cross-section of an animal cell — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-02",
+  "n": 2,
+  "file": "lipid-bilayer",
+  "page": 4,
+  "chapter": "intro",
+  "title": "The cell membrane as a lipid bilayer",
+  "caption": "Plate 02 · The cell membrane as a lipid bilayer — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-03",
+  "n": 3,
+  "file": "membrane-transport",
+  "page": 4,
+  "chapter": "intro",
+  "title": "Transport through the cell membrane",
+  "caption": "Plate 03 · Transport through the cell membrane — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-04",
+  "n": 4,
+  "file": "diffusion-compare",
+  "page": 7,
+  "chapter": "intro",
+  "title": "Simple vs facilitated diffusion",
+  "caption": "Plate 04 · Simple vs facilitated diffusion — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-05",
+  "n": 5,
+  "file": "nak-pump",
+  "page": 8,
+  "chapter": "intro",
+  "title": "Structure of the Na+ / K+ pump",
+  "caption": "Plate 05 · Structure of the Na+ / K+ pump — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-06",
+  "n": 6,
+  "file": "body-comp",
+  "page": 9,
+  "chapter": "intro",
+  "title": "Body composition by percentage",
+  "caption": "Plate 06 · Body composition by percentage — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-07",
+  "n": 7,
+  "file": "body-water",
+  "page": 10,
+  "chapter": "intro",
+  "title": "Total body water compartments",
+  "caption": "Plate 07 · Total body water compartments — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-08",
+  "n": 8,
+  "file": "ion-table",
+  "page": 11,
+  "chapter": "intro",
+  "title": "Ion composition: ICF, ECF & ISF",
+  "caption": "Plate 08 · Ion composition: ICF, ECF & ISF — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-09",
+  "n": 9,
+  "file": "internal-env",
+  "page": 12,
+  "chapter": "intro",
+  "title": "The internal environment: 1st & 2nd exchange",
+  "caption": "Plate 09 · The internal environment: 1st & 2nd exchange — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-10",
+  "n": 10,
+  "file": "neuron-morph",
+  "page": 13,
+  "chapter": "nerve",
+  "title": "Morphology of the neuron",
+  "caption": "Plate 10 · Morphology of the neuron — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-11",
+  "n": 11,
+  "file": "myelin-fibers",
+  "page": 14,
+  "chapter": "nerve",
+  "title": "Types of nerve fibers (myelinated / C)",
+  "caption": "Plate 11 · Types of nerve fibers (myelinated / C) — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-12",
+  "n": 12,
+  "file": "fiber-table",
+  "page": 15,
+  "chapter": "nerve",
+  "title": "A, B and C fiber characteristics",
+  "caption": "Plate 12 · A, B and C fiber characteristics — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-13",
+  "n": 13,
+  "file": "nerve-cross",
+  "page": 16,
+  "chapter": "nerve",
+  "title": "Cross-sections: fiber, ganglion, cord, tracts",
+  "caption": "Plate 13 · Cross-sections: fiber, ganglion, cord, tracts — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-14",
+  "n": 14,
+  "file": "rmp-voltmeter",
+  "page": 20,
+  "chapter": "nerve",
+  "title": "Recording the resting membrane potential",
+  "caption": "Plate 14 · Recording the resting membrane potential — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-15",
+  "n": 15,
+  "file": "ap-curve",
+  "page": 25,
+  "chapter": "nerve",
+  "title": "Shape of the action potential",
+  "caption": "Plate 15 · Shape of the action potential — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-16",
+  "n": 16,
+  "file": "gates-states",
+  "page": 26,
+  "chapter": "nerve",
+  "title": "Voltage-gated Na+ and K+ channel states",
+  "caption": "Plate 16 · Voltage-gated Na+ and K+ channel states — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-17",
+  "n": 17,
+  "file": "ionic-cond",
+  "page": 28,
+  "chapter": "nerve",
+  "title": "Ionic basis of the action potential",
+  "caption": "Plate 17 · Ionic basis of the action potential — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-18",
+  "n": 18,
+  "file": "ap-record",
+  "page": 29,
+  "chapter": "nerve",
+  "title": "Recording the action potential",
+  "caption": "Plate 18 · Recording the action potential — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-19",
+  "n": 19,
+  "file": "refractory-curve",
+  "page": 31,
+  "chapter": "nerve",
+  "title": "Excitability changes & refractory periods",
+  "caption": "Plate 19 · Excitability changes & refractory periods — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-20",
+  "n": 20,
+  "file": "local-current",
+  "page": 32,
+  "chapter": "nerve",
+  "title": "Local currents: unmyelinated propagation",
+  "caption": "Plate 20 · Local currents: unmyelinated propagation — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-21",
+  "n": 21,
+  "file": "saltatory",
+  "page": 34,
+  "chapter": "nerve",
+  "title": "Saltatory conduction along the internode",
+  "caption": "Plate 21 · Saltatory conduction along the internode — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-22",
+  "n": 22,
+  "file": "mep-structure",
+  "page": 36,
+  "chapter": "nerve",
+  "title": "The neuromuscular junction",
+  "caption": "Plate 22 · The neuromuscular junction — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-23",
+  "n": 23,
+  "file": "nmt-steps",
+  "page": 37,
+  "chapter": "nerve",
+  "title": "Mechanism of neuromuscular transmission",
+  "caption": "Plate 23 · Mechanism of neuromuscular transmission — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-24",
+  "n": 24,
+  "file": "mg-figure",
+  "page": 40,
+  "chapter": "muscle",
+  "title": "Myasthenia gravis mechanism",
+  "caption": "Plate 24 · Myasthenia gravis mechanism — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-25",
+  "n": 25,
+  "file": "sarcomere",
+  "page": 41,
+  "chapter": "muscle",
+  "title": "Arrangement of sarcomeres, thick and thin filaments",
+  "caption": "Plate 25 · Arrangement of sarcomeres, thick and thin filaments — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-26",
+  "n": 26,
+  "file": "triad",
+  "page": 41,
+  "chapter": "muscle",
+  "title": "The triad: T-tubules and terminal cisternae",
+  "caption": "Plate 26 · The triad: T-tubules and terminal cisternae — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-27",
+  "n": 27,
+  "file": "muscle-proteins",
+  "page": 42,
+  "chapter": "muscle",
+  "title": "Actin, myosin, tropomyosin, troponin",
+  "caption": "Plate 27 · Actin, myosin, tropomyosin, troponin — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-28",
+  "n": 28,
+  "file": "crossbridge",
+  "page": 45,
+  "chapter": "muscle",
+  "title": "The cross-bridge cycle",
+  "caption": "Plate 28 · The cross-bridge cycle — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-29",
+  "n": 29,
+  "file": "muscle-load",
+  "page": 46,
+  "chapter": "muscle",
+  "title": "Isometric, isotonic and concentric phases",
+  "caption": "Plate 29 · Isometric, isotonic and concentric phases — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-30",
+  "n": 30,
+  "file": "ans-pathways",
+  "page": 53,
+  "chapter": "ans",
+  "title": "Spinal cord afferent and efferent pathways",
+  "caption": "Plate 30 · Spinal cord afferent and efferent pathways — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-31",
+  "n": 31,
+  "file": "ganglia-types",
+  "page": 56,
+  "chapter": "ans",
+  "title": "Paravertebral and collateral ganglia",
+  "caption": "Plate 31 · Paravertebral and collateral ganglia — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-32",
+  "n": 32,
+  "file": "ans-components",
+  "page": 71,
+  "chapter": "ans",
+  "title": "The main components of the ANS",
+  "caption": "Plate 32 · The main components of the ANS — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-33",
+  "n": 33,
+  "file": "osmotic-pressure",
+  "page": 76,
+  "chapter": "blood",
+  "title": "Capillary oncotic pressure across exchanges",
+  "caption": "Plate 33 · Capillary oncotic pressure across exchanges — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-34",
+  "n": 34,
+  "file": "hemostasis",
+  "page": 87,
+  "chapter": "blood",
+  "title": "Hemostasis: vascular spasm to fibrin clot",
+  "caption": "Plate 34 · Hemostasis: vascular spasm to fibrin clot — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-35",
+  "n": 35,
+  "file": "coag-cascade",
+  "page": 89,
+  "chapter": "blood",
+  "title": "Intrinsic, extrinsic and common pathways",
+  "caption": "Plate 35 · Intrinsic, extrinsic and common pathways — figure extracted from the source booklet."
+ },
+ {
+  "id": "pl-36",
+  "n": 36,
+  "file": "autonomic-body-map",
+  "page": 52,
+  "chapter": "ans",
+  "title": "Sympathetic and parasympathetic body map",
+  "caption": "Whole-body sympathetic and parasympathetic outflow, from brain to pelvis — original figure."
+ },
+ {
+  "id": "pl-37",
+  "n": 37,
+  "file": "autonomic-outflow",
+  "page": 61,
+  "chapter": "ans",
+  "title": "Sympathetic and parasympathetic outflow diagram",
+  "caption": "Thoracolumbar sympathetic and craniosacral parasympathetic pathways — original figure."
+ },
+ {
+  "id": "pl-38",
+  "n": 38,
+  "file": "ans-regions-head",
+  "page": 64,
+  "chapter": "ans",
+  "title": "Regional effects — the head",
+  "caption": "Sympathetic versus parasympathetic effects on the eye, salivary glands, cerebral circulation and skin — original table."
+ },
+ {
+  "id": "pl-39",
+  "n": 39,
+  "file": "ans-regions-thorax",
+  "page": 65,
+  "chapter": "ans",
+  "title": "Regional effects — the thorax",
+  "caption": "Sympathetic versus parasympathetic effects on the heart and lungs — original table."
+ },
+ {
+  "id": "pl-40",
+  "n": 40,
+  "file": "ans-regions-abdomen",
+  "page": 66,
+  "chapter": "ans",
+  "title": "Regional effects — the abdomen",
+  "caption": "Sympathetic versus parasympathetic effects on the GIT, liver, spleen, adrenal medulla and gall bladder — original table."
+ },
+ {
+  "id": "pl-41",
+  "n": 41,
+  "file": "ans-regions-pelvis",
+  "page": 67,
+  "chapter": "ans",
+  "title": "Regional effects — the pelvis",
+  "caption": "Sympathetic versus parasympathetic effects on the rectum, urinary bladder and gonads — original table."
+ }
+]
