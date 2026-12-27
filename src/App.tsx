@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   LayoutDashboard, BookOpen, Images, Layers3, ClipboardCheck, Puzzle, KeySquare,
-  SwatchBook, ScrollText, LifeBuoy, Menu, X, ChevronRight, Check, CircleDot, FileText, ListChecks, GitCompareArrows, History,
+  SwatchBook, ScrollText, LifeBuoy, Menu, X, ChevronRight, Check, CircleDot, FileText, ListChecks, GitCompareArrows, History, Type, PanelLeftClose, PanelLeftOpen,
 } from "lucide-react";
-import { AppProvider, useApp, PALETTE_NAME, type Route } from "./lib/store";
+import { AppProvider, useApp, type Route } from "./lib/store";
 import Home from "./pages/Home";
 import Lessons from "./pages/Lessons";
 import Essay from "./pages/Essay";
@@ -17,8 +17,37 @@ import Comparisons from "./pages/Comparisons";
 import Keys from "./pages/Keys";
 import PaletteStudio from "./pages/PaletteStudio";
 import Source from "./pages/Source";
-import { TOTAL_LESSONS } from "./data/lessons";
-import platesData from "./data/plates.json";
+
+const TEXT_PREFERENCES_KEY = "phys-atlas-text-preferences";
+const SIDEBAR_PREFERENCE_KEY = "phys-atlas-sidebar-collapsed";
+const DEFAULT_TEXT_PREFERENCES = { scale: 100, bold: false };
+
+function readSidebarPreference() {
+  try {
+    const stored = window.localStorage.getItem(SIDEBAR_PREFERENCE_KEY);
+    return stored === null ? window.innerWidth <= 1000 : stored === "true";
+  } catch {
+    return window.innerWidth <= 1000;
+  }
+}
+
+function readTextPreferences() {
+  try {
+    const stored = window.localStorage.getItem(TEXT_PREFERENCES_KEY);
+    if (!stored) return DEFAULT_TEXT_PREFERENCES;
+    const parsed: unknown = JSON.parse(stored);
+    if (typeof parsed !== "object" || parsed === null) return DEFAULT_TEXT_PREFERENCES;
+    const preferences = parsed as { scale?: unknown; bold?: unknown };
+    return {
+      scale: typeof preferences.scale === "number" && Number.isFinite(preferences.scale)
+        ? Math.min(150, Math.max(100, preferences.scale))
+        : DEFAULT_TEXT_PREFERENCES.scale,
+      bold: typeof preferences.bold === "boolean" ? preferences.bold : DEFAULT_TEXT_PREFERENCES.bold,
+    };
+  } catch {
+    return DEFAULT_TEXT_PREFERENCES;
+  }
+}
 
 const NAV: { group: string; items: { id: Route; label: string; icon: typeof LayoutDashboard; badge?: string }[] }[] = [
   { group: "Overview", items: [
@@ -38,10 +67,11 @@ const NAV: { group: string; items: { id: Route; label: string; icon: typeof Layo
     { id: "matching", label: "Matching Desk", icon: Puzzle },
     { id: "keys", label: "Printed Keys", icon: KeySquare },
   ]},
-  { group: "System", items: [
-    { id: "palette", label: "Palette Studio", icon: SwatchBook },
-    { id: "source", label: "Provenance", icon: ScrollText },
-  ]},
+];
+
+const SYSTEM_MENU: { id: "palette" | "source"; label: string; icon: typeof LayoutDashboard }[] = [
+  { id: "palette", label: "Palette Studio", icon: SwatchBook },
+  { id: "source", label: "Provenance", icon: ScrollText },
 ];
 
 const CRUMBS: Record<Route, [string, string]> = {
@@ -101,15 +131,71 @@ function AxonLineArt() {
 }
 
 function Shell() {
-  const { route, navigate, toasts, palette } = useApp();
+  const { route, navigate, toasts } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(readSidebarPreference);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [textSettingsOpen, setTextSettingsOpen] = useState(false);
+  const [systemMenuOpen, setSystemMenuOpen] = useState(false);
+  const [textPreferences, setTextPreferences] = useState(readTextPreferences);
+  const textSettingsRef = useRef<HTMLDivElement>(null);
+  const systemMenuRef = useRef<HTMLDivElement>(null);
   const [crumbRoot, crumbLeaf] = CRUMBS[route];
 
   useEffect(() => {
     document.documentElement.setAttribute("data-route", route);
     setMenuOpen(false);
   }, [route]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(SIDEBAR_PREFERENCE_KEY, String(sidebarCollapsed));
+    } catch {
+      // The sidebar preference remains active for this page view when storage is unavailable.
+    }
+  }, [sidebarCollapsed]);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty("--text-scale", String(textPreferences.scale / 100));
+    document.documentElement.dataset.boldText = String(textPreferences.bold);
+    try {
+      window.localStorage.setItem(TEXT_PREFERENCES_KEY, JSON.stringify(textPreferences));
+    } catch {
+      // Preferences remain active for this page view when storage is unavailable.
+    }
+  }, [textPreferences]);
+
+  useEffect(() => {
+    if (!textSettingsOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!textSettingsRef.current?.contains(event.target as Node)) setTextSettingsOpen(false);
+    };
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setTextSettingsOpen(false);
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onEscape);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onEscape);
+    };
+  }, [textSettingsOpen]);
+
+  useEffect(() => {
+    if (!systemMenuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!systemMenuRef.current?.contains(event.target as Node)) setSystemMenuOpen(false);
+    };
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSystemMenuOpen(false);
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onEscape);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onEscape);
+    };
+  }, [systemMenuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -160,7 +246,7 @@ function Shell() {
       <NeuronMark size={40} />
       <span className="sb-logo-text leading-tight">
         <span className="block font-serif-app" style={{ color: "#F2F4E9", fontSize: "15px", letterSpacing: "-0.2px" }}>THE PHYSIOLOGY<br />ATLAS</span>
-        <span className="mono block mt-1" style={{ color: "#8FAE90", fontSize: "7px", letterSpacing: "2.2px" }}>COURSE EDITION · VOL. I</span>
+        <span className="mono block mt-1 whitespace-nowrap" style={{ color: "#8FAE90", fontSize: "7px", letterSpacing: "1px" }}>COURSE EDITION · VOL. I</span>
       </span>
     </button>
   );
@@ -169,10 +255,6 @@ function Shell() {
     <>
       <div className="sb-lineart">
         <AxonLineArt />
-        <div className="mt-2 px-1">
-          <em className="font-serif-app block" style={{ fontSize: "12.5px", color: "#C7D3C5" }}>Fig. 00 — The resting axon</em>
-          <span className="mono block mt-1" style={{ fontSize: "8px", letterSpacing: "1.4px", color: "#7FA082" }}>ENGRAVING · IN-BOOK p. 22</span>
-        </div>
       </div>
       <button className="nav-item sb-help" onClick={() => setHelpOpen(true)} style={{ border: "1px solid rgba(220,231,198,.14)" }}>
         <LifeBuoy size={17} strokeWidth={1.65} className="flex-none" />
@@ -184,11 +266,26 @@ function Shell() {
   );
 
   return (
-    <div className="app-shell" style={{ background: "var(--page)" }}>
+    <div className={`app-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`} style={{ background: "var(--page)" }}>
       {/* ── Fixed left sidebar (desktop / tablet) ── */}
-      <aside className="sidebar" aria-label="Primary navigation">
-        <div className="mb-5">{logoBlock}</div>
-        <nav className="flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden -mx-1 px-1">
+      <aside className="sidebar desktop-sidebar" aria-label="Primary navigation">
+        <div className="sidebar-brand mb-5">
+          {logoBlock}
+          <button
+            className="sidebar-toggle"
+            onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+            aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!sidebarCollapsed}
+            aria-controls="primary-nav"
+            title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {sidebarCollapsed
+              ? <PanelLeftOpen size={17} strokeWidth={1.7} />
+              : <PanelLeftClose size={17} strokeWidth={1.7} />}
+            <span className="sidebar-toggle-text">{sidebarCollapsed ? "Expand menu" : "Collapse menu"}</span>
+          </button>
+        </div>
+        <nav id="primary-nav" className="flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden -mx-1 px-1">
           {navButtons((active) => `nav-item${active ? " active" : ""}`, (r) => navigate(r))}
         </nav>
         {sidebarFooter}
@@ -225,24 +322,84 @@ function Shell() {
               <span className="font-semibold heading truncate">{crumbLeaf}</span>
             </nav>
           </div>
-          <div className="flex items-center gap-3 sm:gap-4 flex-none">
-            <div className="hidden md:flex items-center gap-2 mono text-[9px] uppercase tracking-[0.16em] secondary">
-              <span className="w-1.5 h-1.5 rounded-full inline-block animate-pulse" style={{ background: "var(--ok)" }} />
-              {TOTAL_LESSONS} lessons · {platesData.length} plates · 145 MCQs · 54 T/F · 20 comparisons
+          <div className="flex items-center gap-2 sm:gap-4 flex-none">
+            <div className="relative" ref={textSettingsRef}>
+              <button
+                className="btn btn-outline !h-9 !px-2.5 sm:!px-3"
+                aria-expanded={textSettingsOpen}
+                aria-controls="text-settings-panel"
+                onClick={() => setTextSettingsOpen((open) => !open)}
+                title="Text settings"
+              >
+                <Type size={16} strokeWidth={1.8} />
+                <span className="text-[12px]">Text</span>
+              </button>
+              {textSettingsOpen && (
+                <div
+                  id="text-settings-panel"
+                  className="card absolute right-0 top-[calc(100%+8px)] z-50 w-[min(320px,calc(100vw-32px))] p-4 shadow-xl"
+                  role="group"
+                  aria-label="Text settings"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <label className="text-[13px] font-semibold heading" htmlFor="text-size-slider">Text size</label>
+                    <output className="mono text-[11px] secondary" htmlFor="text-size-slider">{textPreferences.scale}%</output>
+                  </div>
+                  <input
+                    id="text-size-slider"
+                    className="text-size-slider mt-3 w-full"
+                    type="range"
+                    min="100"
+                    max="150"
+                    step="5"
+                    value={textPreferences.scale}
+                    onChange={(event) => setTextPreferences((current) => ({ ...current, scale: Number(event.target.value) }))}
+                    aria-label="Text size"
+                    aria-valuetext={`${textPreferences.scale} percent`}
+                  />
+                  <div className="mt-1 flex justify-between text-[10px] secondary" aria-hidden="true">
+                    <span>Small</span><span>Large</span>
+                  </div>
+                  <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-[13px] heading">
+                    <input
+                      type="checkbox"
+                      checked={textPreferences.bold}
+                      onChange={(event) => setTextPreferences((current) => ({ ...current, bold: event.target.checked }))}
+                    />
+                    Make all text bold
+                  </label>
+                </div>
+              )}
             </div>
-            <div className="hidden lg:flex items-center gap-1.5" title={`Palette: ${PALETTE_NAME[palette]}`}>
-              <span className="w-4 h-4 rounded-full border" style={{ background: "var(--btn)", borderColor: "var(--border)" }} />
-              <span className="mono text-[9px] uppercase tracking-[0.16em] secondary">{PALETTE_NAME[palette]}</span>
+            <div className="relative" ref={systemMenuRef}>
+              <button
+                className="w-9 h-9 rounded-full flex items-center justify-center font-serif-app"
+                style={{ background: "var(--sidebar)", color: "#DCE7C6", fontSize: "15px", border: "1px solid var(--border)" }}
+                onClick={() => setSystemMenuOpen((open) => !open)}
+                aria-label="Open system menu"
+                aria-expanded={systemMenuOpen}
+                aria-controls="system-menu"
+                title="System menu"
+              >
+                A
+              </button>
+              {systemMenuOpen && (
+                <div id="system-menu" className="card absolute right-0 top-[calc(100%+8px)] z-50 w-52 p-2 shadow-xl" aria-label="System">
+                  <div className="mono px-2 py-2 text-[9px] uppercase tracking-[0.16em] secondary">System</div>
+                  {SYSTEM_MENU.map(({ id, label, icon: Icon }) => (
+                    <button
+                      key={id}
+                      className="system-menu-item"
+                      onClick={() => { navigate(id); setSystemMenuOpen(false); }}
+                      aria-current={route === id ? "page" : undefined}
+                    >
+                      <Icon size={16} strokeWidth={1.7} />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-            <button
-              className="w-9 h-9 rounded-full flex items-center justify-center font-serif-app"
-              style={{ background: "var(--sidebar)", color: "#DCE7C6", fontSize: "15px", border: "1px solid var(--border)" }}
-              onClick={() => navigate("source")}
-              aria-label="About this build — Provenance"
-              title="About this build"
-            >
-              A
-            </button>
           </div>
         </div>
 
