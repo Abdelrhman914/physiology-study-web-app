@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, Layers, X, BookOpen, Filter } from "lucide-react";
 import { useApp } from "../lib/store";
 import { Eyebrow, Corners } from "../components/ui";
@@ -36,6 +37,15 @@ export default function Plates() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
 
   const lesson = (p: Plate) => lessonForPage(p.page);
 
@@ -79,26 +89,31 @@ export default function Plates() {
       </div>
 
       {open && (
-        <div className="backdrop" role="dialog" aria-modal="true" aria-label={open.title} onClick={() => setOpenId(null)}>
-          <div className="pop w-[min(920px,96vw)]" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between gap-3 border-b hairline px-5 py-4">
-              <div>
-                <div className="mono text-[9px] uppercase tracking-[0.2em] label-text">PLATE {no(open)} · FIG. {no(open)} · ORIGINAL DRAWING</div>
-                <h3 className="font-serif-app text-[21px] heading mt-1">{open.title}</h3>
+        createPortal(
+          <div className="backdrop" role="dialog" aria-modal="true" aria-label={open.title} onClick={() => setOpenId(null)}>
+            <div className="pop w-[min(920px,96vw)]" onClick={(e) => e.stopPropagation()}>
+              <div className="flex items-center justify-between gap-3 border-b hairline px-5 py-4">
+                <div>
+                  <div className="mono text-[9px] uppercase tracking-[0.2em] label-text">PLATE {no(open)} · FIG. {no(open)} · ORIGINAL DRAWING</div>
+                  <h3 className="font-serif-app text-[21px] heading mt-1">{open.title}</h3>
+                </div>
+                <button className="btn btn-ghost !h-9 !w-9 !px-0" onClick={() => setOpenId(null)} aria-label="Close plate"><X size={18} strokeWidth={1.65} /></button>
               </div>
-              <button className="btn btn-ghost !h-9 !w-9 !px-0" onClick={() => setOpenId(null)} aria-label="Close plate"><X size={18} strokeWidth={1.65} /></button>
+              <div className="plate-viewer-stage p-4 sm:p-5">
+                <div className="plate-viewer-frame">
+                  <img src={srcOf(open)} alt={open.title} className="block max-h-[58vh] max-w-full object-contain" draggable={false} />
+                </div>
+              </div>
+              <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-[12px] leading-5 secondary max-w-[55%]">{open.caption}</p>
+                <button className="btn btn-primary" onClick={() => navigate("lessons", { sectionId: lesson(open).id })}>
+                  <BookOpen size={15} strokeWidth={1.65} /> Read “{lesson(open).title}”
+                </button>
+              </div>
             </div>
-            <div className="p-4 sm:p-5 bg-[#EDEBE2]">
-              <img src={srcOf(open)} alt={open.title} className="max-h-[64vh] w-auto max-w-full mx-auto bg-white rounded-[5px] p-2" style={{ border: "1px solid var(--border)" }} draggable={false} />
-            </div>
-            <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[12px] leading-5 secondary max-w-[55%]">{open.caption}</p>
-              <button className="btn btn-primary" onClick={() => navigate("lessons", { sectionId: lesson(open).id })}>
-                <BookOpen size={15} strokeWidth={1.65} /> Read “{lesson(open).title}”
-              </button>
-            </div>
-          </div>
-        </div>
+          </div>,
+          document.body,
+        )
       )}
     </div>
   );
